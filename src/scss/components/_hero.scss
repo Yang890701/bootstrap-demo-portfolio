@@ -1,0 +1,60 @@
+// ============================================================
+// Hero Section - Enhanced Styles
+// ============================================================
+// This file demonstrates feature branch workflow
+
+.hero {
+
+    // Add floating particles animation
+    &__particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    &__particle {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: particle-float 15s ease-in-out infinite;
+
+        @for $i from 1 through 5 {
+            &:nth-child(#{$i}) {
+                left: random(100) * 1%;
+                top: random(100) * 1%;
+                animation-delay: $i * -3s;
+                animation-duration: 15s + random(10) * 1s;
+            }
+        }
+    }
+
+    @keyframes particle-float {
+
+        0%,
+        100% {
+            transform: translateY(0) translateX(0) scale(1);
+            opacity: 0.3;
+        }
+
+        25% {
+            transform: translateY(-30px) translateX(10px) scale(1.2);
+            opacity: 0.5;
+        }
+
+        50% {
+            transform: translateY(-20px) translateX(-15px) scale(0.8);
+            opacity: 0.4;
+        }
+
+        75% {
+            transform: translateY(-40px) translateX(5px) scale(1.1);
+            opacity: 0.6;
+        }
+    }
+}
