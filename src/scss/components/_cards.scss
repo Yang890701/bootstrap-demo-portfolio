@@ -1,0 +1,173 @@
+// ============================================================
+// Card Components - BEM Style
+// ============================================================
+
+// Block: .service-card
+.service-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: $border-radius-lg;
+    padding: 2rem;
+    box-shadow: $box-shadow;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: $box-shadow-lg;
+        border-color: rgba($primary, 0.2);
+    }
+
+    // Element: Icon container
+    &__icon {
+        width: 4rem;
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba($primary, 0.1), rgba($primary, 0.05));
+        border-radius: $border-radius;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+
+        svg,
+        img {
+            width: 2rem;
+            height: 2rem;
+            color: $primary;
+        }
+
+        .service-card:hover & {
+            background: linear-gradient(135deg, $primary, lighten($primary, 10%));
+
+            svg,
+            img {
+                color: #ffffff;
+                filter: brightness(0) invert(1);
+            }
+        }
+    }
+
+    // Element: Title
+    &__title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $dark;
+        margin-bottom: 0.75rem;
+    }
+
+    // Element: Description
+    &__description {
+        font-size: 0.9375rem;
+        color: $secondary;
+        line-height: 1.7;
+        flex-grow: 1;
+    }
+
+    // Element: Link
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: $primary;
+        font-weight: 600;
+        margin-top: 1.5rem;
+        transition: gap 0.3s ease;
+
+        &:hover {
+            gap: 0.75rem;
+        }
+
+        svg {
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+
+    // Modifier: Featured
+    &--featured {
+        background: linear-gradient(135deg, $primary, darken($primary, 10%));
+        color: #ffffff;
+
+        .service-card__title {
+            color: #ffffff;
+        }
+
+        .service-card__description {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .service-card__icon {
+            background: rgba(255, 255, 255, 0.2);
+
+            svg,
+            img {
+                color: #ffffff;
+            }
+        }
+
+        .service-card__link {
+            color: #ffffff;
+        }
+
+        &:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+    }
+}
+
+// Block: .data-card
+.data-card {
+    background: #ffffff;
+    border-radius: $border-radius-lg;
+    padding: 1.5rem;
+    box-shadow: $box-shadow-sm;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+
+    // Element: Header
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    // Element: Title
+    &__title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: $dark;
+        margin: 0;
+    }
+
+    // Element: Badge
+    &__badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 9999px;
+        background: rgba($success, 0.1);
+        color: $success;
+    }
+
+    // Element: Value
+    &__value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: $dark;
+        line-height: 1.2;
+    }
+
+    // Element: Label
+    &__label {
+        font-size: 0.875rem;
+        color: $secondary;
+    }
+}

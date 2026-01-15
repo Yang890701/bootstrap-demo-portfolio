@@ -1,0 +1,208 @@
+// ============================================================
+// Main SCSS Entry Point
+// ============================================================
+// IMPORTANT: This file controls the import order for proper Bootstrap compilation
+// ============================================================
+
+// ============================================================
+// 1. Utilities & Configuration
+// ============================================================
+// Custom variables MUST come first (before Bootstrap)
+@use "utils/variables" as *;
+
+// ============================================================
+// 2. Bootstrap Core
+// ============================================================
+// Maps and mixins (required for Bootstrap utilities)
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// Bootstrap Root (CSS custom properties)
+@import "bootstrap/scss/root";
+
+// Bootstrap Reset & Base
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+
+// Bootstrap Components
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/modal";
+
+// Bootstrap Helpers & Utilities
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
+
+// ============================================================
+// 3. Custom Base Styles
+// ============================================================
+@import "base/reset";
+@import "base/typography";
+
+// ============================================================
+// 4. Custom Components (BEM)
+// ============================================================
+@import "components/buttons";
+@import "components/cards";
+
+// ============================================================
+// 5. Layout
+// ============================================================
+@import "layout/header";
+@import "layout/footer";
+
+// ============================================================
+// 6. Page-Specific Styles
+// ============================================================
+
+// Hero Section
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: linear-gradient(135deg, darken($primary, 15%) 0%, $primary 50%, lighten($primary, 10%) 100%);
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></svg>') repeat;
+        background-size: 50px 50px;
+        animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    &__content {
+        position: relative;
+        z-index: 1;
+        color: #ffffff;
+    }
+
+    &__title {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: #ffffff;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    &__subtitle {
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        max-width: 600px;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
+
+// Section styling
+.section {
+    padding: 5rem 0;
+
+    &--gray {
+        background: $light;
+    }
+
+    &__header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 3rem;
+    }
+
+    &__title {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: $dark;
+    }
+
+    &__subtitle {
+        font-size: 1.125rem;
+        color: $secondary;
+        line-height: 1.7;
+    }
+}
+
+// Data table styling
+.data-table {
+    background: #ffffff;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    box-shadow: $box-shadow;
+
+    .table {
+        margin-bottom: 0;
+
+        thead {
+            background: $dark;
+            color: #ffffff;
+
+            th {
+                font-weight: 600;
+                padding: 1rem 1.25rem;
+                border: none;
+            }
+        }
+
+        tbody {
+            td {
+                padding: 1rem 1.25rem;
+                vertical-align: middle;
+                border-color: rgba(0, 0, 0, 0.05);
+            }
+
+            tr:hover {
+                background: rgba($primary, 0.02);
+            }
+
+            tr:last-child td {
+                border-bottom: none;
+            }
+        }
+    }
+
+    &__positive {
+        color: $success;
+        font-weight: 600;
+    }
+
+    &__negative {
+        color: $danger;
+        font-weight: 600;
+    }
+}

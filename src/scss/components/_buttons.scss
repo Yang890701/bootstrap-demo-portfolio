@@ -1,0 +1,110 @@
+// ============================================================
+// Button Components - BEM Style
+// ============================================================
+
+// Block: .btn-custom
+.btn-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: $border-radius;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+
+    // Element: Icon
+    &__icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        transition: transform 0.3s ease;
+    }
+
+    // Element: Text
+    &__text {
+        display: inline-block;
+    }
+
+    // Modifier: Primary
+    &--primary {
+        background-color: $primary;
+        color: #ffffff;
+        border-color: $primary;
+
+        &:hover {
+            background-color: darken($primary, 8%);
+            border-color: darken($primary, 8%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba($primary, 0.4);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    // Modifier: Outline
+    &--outline {
+        background-color: transparent;
+        color: $primary;
+        border-color: $primary;
+
+        &:hover {
+            background-color: $primary;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+    }
+
+    // Modifier: Large
+    &--lg {
+        padding: 1rem 2rem;
+        font-size: 1.125rem;
+    }
+
+    // Modifier: Small
+    &--sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    // Modifier: With hover arrow
+    &--arrow {
+        .btn-custom__icon {
+            transition: transform 0.3s ease;
+        }
+
+        &:hover .btn-custom__icon {
+            transform: translateX(4px);
+        }
+    }
+}
+
+// CTA Button - Special styling
+.cta-btn {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent);
+        transition: left 0.5s ease;
+    }
+
+    &:hover::before {
+        left: 100%;
+    }
+}
