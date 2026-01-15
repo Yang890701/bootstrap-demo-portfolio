@@ -1,24 +1,26 @@
 // ============================================================
-// Card Components - BEM Style
+// Card Components - Premium Light Theme with BEM
 // ============================================================
 
+// ============================================================
 // Block: .service-card
+// ============================================================
 .service-card {
     position: relative;
-    background: #ffffff;
+    background: $white;
     border-radius: $border-radius-lg;
     padding: 2rem;
-    box-shadow: $box-shadow;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    border: 1px solid $light-200;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     height: 100%;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 
     &:hover {
         transform: translateY(-8px);
-        box-shadow: $box-shadow-lg;
-        border-color: rgba($primary, 0.2);
+        box-shadow: $box-shadow-xl;
+        border-color: transparent;
     }
 
     // Element: Icon container
@@ -28,25 +30,26 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, rgba($primary, 0.1), rgba($primary, 0.05));
+        background: linear-gradient(135deg, rgba($primary, 0.1), rgba($secondary, 0.1));
         border-radius: $border-radius;
         margin-bottom: 1.5rem;
-        transition: all 0.3s ease;
+        transition: all 0.4s ease;
 
         svg,
         img {
             width: 2rem;
             height: 2rem;
             color: $primary;
+            transition: all 0.4s ease;
         }
 
         .service-card:hover & {
-            background: linear-gradient(135deg, $primary, lighten($primary, 10%));
+            background: $gradient-primary;
+            transform: scale(1.1) rotate(-5deg);
 
             svg,
             img {
                 color: #ffffff;
-                filter: brightness(0) invert(1);
             }
         }
     }
@@ -62,7 +65,7 @@
     // Element: Description
     &__description {
         font-size: 0.9375rem;
-        color: $secondary;
+        color: $dark-muted;
         line-height: 1.7;
         flex-grow: 1;
     }
@@ -75,29 +78,35 @@
         color: $primary;
         font-weight: 600;
         margin-top: 1.5rem;
-        transition: gap 0.3s ease;
+        transition: all 0.3s ease;
 
         &:hover {
             gap: 0.75rem;
+            color: darken($primary, 10%);
         }
 
         svg {
             width: 1rem;
             height: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        &:hover svg {
+            transform: translateX(4px);
         }
     }
 
-    // Modifier: Featured
+    // Modifier: Featured (Gradient background)
     &--featured {
-        background: linear-gradient(135deg, $primary, darken($primary, 10%));
-        color: #ffffff;
+        background: $gradient-primary;
+        border: none;
 
         .service-card__title {
             color: #ffffff;
         }
 
         .service-card__description {
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.9);
         }
 
         .service-card__icon {
@@ -111,21 +120,33 @@
 
         .service-card__link {
             color: #ffffff;
+
+            &:hover {
+                color: rgba(255, 255, 255, 0.8);
+            }
         }
 
         &:hover {
             transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -10px rgba($primary, 0.4);
         }
     }
 }
 
+// ============================================================
 // Block: .data-card
+// ============================================================
 .data-card {
-    background: #ffffff;
+    background: $white;
     border-radius: $border-radius-lg;
     padding: 1.5rem;
-    box-shadow: $box-shadow-sm;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    border: 1px solid $light-200;
+    transition: all 0.3s ease;
+
+    &:hover {
+        box-shadow: $box-shadow-lg;
+        transform: translateY(-4px);
+    }
 
     // Element: Header
     &__header {
@@ -134,15 +155,17 @@
         justify-content: space-between;
         margin-bottom: 1rem;
         padding-bottom: 1rem;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        border-bottom: 1px solid $light-200;
     }
 
     // Element: Title
     &__title {
-        font-size: 1rem;
+        font-size: 0.875rem;
         font-weight: 600;
-        color: $dark;
+        color: $dark-muted;
         margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
 
     // Element: Badge
@@ -152,7 +175,7 @@
         padding: 0.25rem 0.75rem;
         font-size: 0.75rem;
         font-weight: 600;
-        border-radius: 9999px;
+        border-radius: $border-radius-pill;
         background: rgba($success, 0.1);
         color: $success;
     }
@@ -163,11 +186,149 @@
         font-weight: 700;
         color: $dark;
         line-height: 1.2;
+        margin-bottom: 0.25rem;
+
+        &--gradient {
+            background: $gradient-primary;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
     }
 
     // Element: Label
     &__label {
         font-size: 0.875rem;
-        color: $secondary;
+        color: $dark-muted;
+        margin: 0;
+    }
+}
+
+// ============================================================
+// Block: .stat-card
+// ============================================================
+.stat-card {
+    text-align: center;
+    padding: 2rem 1rem;
+
+    &__number {
+        display: block;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        background: $gradient-primary;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+    }
+
+    &__label {
+        font-size: 0.9375rem;
+        color: $dark-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+}
+
+// ============================================================
+// Block: .feature-card
+// ============================================================
+.feature-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: $border-radius-lg;
+    transition: all 0.3s ease;
+    background: $white;
+    border: 1px solid transparent;
+
+    &:hover {
+        background: $white;
+        box-shadow: $box-shadow-lg;
+        border-color: $light-200;
+    }
+
+    &__icon {
+        width: 5rem;
+        height: 5rem;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba($primary, 0.1), rgba($secondary, 0.1));
+        border-radius: 50%;
+        position: relative;
+
+        // Animated ring
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px dashed rgba($primary, 0.2);
+            animation: spin 20s linear infinite;
+        }
+
+        svg {
+            width: 2.5rem;
+            height: 2.5rem;
+            color: $primary;
+        }
+    }
+
+    &__title {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: $dark;
+        margin-bottom: 0.75rem;
+    }
+
+    &__description {
+        font-size: 0.9375rem;
+        color: $dark-muted;
+        line-height: 1.6;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// ============================================================
+// Block: .partner-logo
+// ============================================================
+.partner-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 2rem;
+    opacity: 0.4;
+    filter: grayscale(100%);
+    transition: all 0.3s ease;
+
+    &:hover {
+        opacity: 1;
+        filter: grayscale(0%);
+    }
+
+    img {
+        max-height: 40px;
+        width: auto;
+    }
+
+    &--text {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $dark-muted;
+
+        &:hover {
+            color: $primary;
+        }
     }
 }

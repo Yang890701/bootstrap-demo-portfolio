@@ -1,46 +1,74 @@
 // ============================================================
-// Button Components - BEM Style
+// Button Components - Premium Light Theme with BEM
 // ============================================================
 
 // Block: .btn-custom
 .btn-custom {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
+    padding: 0.875rem 1.75rem;
     font-weight: 600;
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 0.9375rem;
     border-radius: $border-radius;
-    border: 2px solid transparent;
+    border: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
+    overflow: hidden;
+
+    // Ripple effect container
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    &:active::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    // Element: Text
+    &__text {
+        position: relative;
+        z-index: 1;
+    }
 
     // Element: Icon
     &__icon {
+        position: relative;
+        z-index: 1;
         width: 1.25rem;
         height: 1.25rem;
         transition: transform 0.3s ease;
     }
 
-    // Element: Text
-    &__text {
-        display: inline-block;
+    &:hover &__icon {
+        transform: translateX(4px);
     }
 
-    // Modifier: Primary
+    // =========================================
+    // Modifier: Primary (Gradient)
+    // =========================================
     &--primary {
-        background-color: $primary;
+        background: $gradient-primary;
         color: #ffffff;
-        border-color: $primary;
+        box-shadow: $box-shadow-color;
 
         &:hover {
-            background-color: darken($primary, 8%);
-            border-color: darken($primary, 8%);
+            box-shadow: 0 15px 35px -10px rgba($primary, 0.5);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba($primary, 0.4);
+            color: #ffffff;
         }
 
         &:active {
@@ -48,63 +76,167 @@
         }
     }
 
-    // Modifier: Outline
-    &--outline {
-        background-color: transparent;
-        color: $primary;
-        border-color: $primary;
+    // =========================================
+    // Modifier: Secondary
+    // =========================================
+    &--secondary {
+        background: $gradient-accent;
+        color: #ffffff;
+        box-shadow: 0 10px 30px -10px rgba($accent, 0.3);
 
         &:hover {
-            background-color: $primary;
-            color: #ffffff;
+            box-shadow: 0 15px 35px -10px rgba($accent, 0.5);
             transform: translateY(-2px);
+            color: #ffffff;
         }
     }
 
-    // Modifier: Large
-    &--lg {
-        padding: 1rem 2rem;
-        font-size: 1.125rem;
+    // =========================================
+    // Modifier: Outline
+    // =========================================
+    &--outline {
+        background: transparent;
+        border: 2px solid $light-300;
+        color: $dark;
+
+        &:hover {
+            border-color: $primary;
+            color: $primary;
+            background: rgba($primary, 0.05);
+        }
     }
 
-    // Modifier: Small
+    // =========================================
+    // Modifier: Outline Light (for dark backgrounds)
+    // =========================================
+    &--outline-light {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        color: #ffffff;
+
+        &:hover {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+    }
+
+    // =========================================
+    // Modifier: Ghost
+    // =========================================
+    &--ghost {
+        background: transparent;
+        color: $dark-light;
+        padding: 0.5rem 1rem;
+
+        &:hover {
+            color: $primary;
+            background: rgba($primary, 0.08);
+        }
+    }
+
+    // =========================================
+    // Modifier: Glow
+    // =========================================
+    &--glow {
+        background: $gradient-primary;
+        color: #ffffff;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            border-radius: inherit;
+            z-index: -1;
+            filter: blur(15px);
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        &:hover {
+            &::after {
+                opacity: 0.8;
+            }
+        }
+    }
+
+    // =========================================
+    // Size Modifiers
+    // =========================================
     &--sm {
         padding: 0.5rem 1rem;
         font-size: 0.875rem;
+
+        .btn-custom__icon {
+            width: 1rem;
+            height: 1rem;
+        }
     }
 
-    // Modifier: With hover arrow
+    &--lg {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+
+        .btn-custom__icon {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    }
+
+    &--xl {
+        padding: 1.25rem 2.5rem;
+        font-size: 1.125rem;
+    }
+
+    // =========================================
+    // Arrow animation modifier
+    // =========================================
     &--arrow {
         .btn-custom__icon {
-            transition: transform 0.3s ease;
+            animation: arrow-bounce 2s ease-in-out infinite;
         }
 
         &:hover .btn-custom__icon {
-            transform: translateX(4px);
+            animation: none;
+            transform: translateX(6px);
         }
     }
 }
 
-// CTA Button - Special styling
-.cta-btn {
-    position: relative;
-    overflow: hidden;
+// Arrow bounce animation
+@keyframes arrow-bounce {
 
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg,
-                transparent,
-                rgba(255, 255, 255, 0.2),
-                transparent);
-        transition: left 0.5s ease;
+    0%,
+    100% {
+        transform: translateX(0);
     }
 
-    &:hover::before {
-        left: 100%;
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+// ============================================================
+// Bootstrap button overrides
+// ============================================================
+.btn-primary {
+    background: $gradient-primary;
+    border: none;
+
+    &:hover,
+    &:focus {
+        background: $gradient-primary;
+        box-shadow: $box-shadow-color;
+    }
+}
+
+.btn-outline-primary {
+    border-color: $primary;
+    color: $primary;
+
+    &:hover {
+        background: $primary;
+        border-color: $primary;
     }
 }

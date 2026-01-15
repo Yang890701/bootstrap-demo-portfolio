@@ -1,77 +1,79 @@
 // ============================================================
-// CSS Reset / Normalize
+// Base Reset - Premium Light Theme
 // ============================================================
-
-// Box sizing
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-// Remove default margin and padding
-html,
-body {
-    margin: 0;
-    padding: 0;
-}
 
 // Smooth scrolling
 html {
     scroll-behavior: smooth;
 }
 
-// Responsive images
-img,
-picture,
-video,
-canvas,
-svg {
-    display: block;
+// Light theme body setup
+body {
+    background-color: $white;
+    color: $dark;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+// Selection colors
+::selection {
+    background: rgba($primary, 0.2);
+    color: $dark;
+}
+
+::-moz-selection {
+    background: rgba($primary, 0.2);
+    color: $dark;
+}
+
+// Focus styles for accessibility
+:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+}
+
+// Remove default focus outline for mouse users
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+// Links
+a {
+    color: $primary;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: darken($primary, 10%);
+    }
+}
+
+// Images
+img {
     max-width: 100%;
     height: auto;
 }
 
-// Remove list styles
-ul,
-ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+// Custom scrollbar for webkit browsers
+::-webkit-scrollbar {
+    width: 10px;
 }
 
-// Remove link underlines by default
-a {
-    text-decoration: none;
-    color: inherit;
+::-webkit-scrollbar-track {
+    background: $light-100;
 }
 
-// Button reset
-button {
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 0;
-    font: inherit;
-}
+::-webkit-scrollbar-thumb {
+    background: $light-300;
+    border-radius: 5px;
 
-// Form elements inherit font
-input,
-textarea,
-select,
-button {
-    font: inherit;
-}
-
-// Remove animations for reduced motion preference
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+    &:hover {
+        background: $primary;
     }
+}
+
+// Firefox scrollbar
+* {
+    scrollbar-width: thin;
+    scrollbar-color: $light-300 $light-100;
 }

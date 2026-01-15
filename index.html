@@ -1,18 +1,29 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="專業企業形象網站展示 - 使用 Bootstrap 5 SCSS 編譯的現代化響應式設計">
-  <meta name="keywords" content="企業網站, Bootstrap 5, SCSS, 響應式設計, 前端開發">
-  <meta name="author" content="Frontend Developer">
-  
+  <meta name="description" content="智匯金融科技 - 領先業界的金融科技解決方案，提供數據分析、區塊鏈、AI 與資安服務">
+  <meta name="keywords" content="金融科技, FinTech, 數據分析, 區塊鏈, AI, 資訊安全, 數位轉型">
+  <meta name="author" content="智匯金融科技">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="智匯金融科技 | FinTech Solutions">
+  <meta property="og:description" content="領先業界的金融科技解決方案">
+  <meta property="og:type" content="website">
+
   <title>智匯金融科技 | FinTech Solutions</title>
-  
+
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3cdefs%3e%3clinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3e%3cstop offset='0%25' style='stop-color:%2300d4ff'/%3e%3cstop offset='100%25' style='stop-color:%237c3aed'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle cx='50' cy='50' r='45' fill='url(%23g)'/%3e%3ctext x='50' y='68' font-size='45' fill='white' text-anchor='middle' font-weight='bold'%3eF%3c/text%3e%3c/svg%3e">
 </head>
+
 <body>
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
   <!-- ============================================================ -->
   <!-- Header / Navigation -->
   <!-- ============================================================ -->
@@ -23,20 +34,13 @@
         <a class="navbar-brand" href="#hero">
           <span class="text-gradient">智匯金融</span>
         </a>
-        
+
         <!-- Mobile Toggle -->
-        <button 
-          class="navbar-toggler" 
-          type="button" 
-          data-bs-toggle="collapse" 
-          data-bs-target="#mainNav"
-          aria-controls="mainNav" 
-          aria-expanded="false" 
-          aria-label="Toggle navigation"
-        >
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-        
+
         <!-- Navigation Links -->
         <div class="collapse navbar-collapse" id="mainNav">
           <ul class="navbar-nav ms-auto">
@@ -44,7 +48,13 @@
               <a class="nav-link active" href="#hero">首頁</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="#about">關於我們</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="#services">服務項目</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#features">核心優勢</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#data">市場數據</a>
@@ -56,7 +66,8 @@
           <div class="ms-lg-3 mt-3 mt-lg-0">
             <a href="#contact" class="btn-custom btn-custom--primary btn-custom--sm">
               <span class="btn-custom__text">立即諮詢</span>
-              <svg class="btn-custom__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg class="btn-custom__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
@@ -70,40 +81,236 @@
   <!-- Hero Section -->
   <!-- ============================================================ -->
   <section id="hero" class="hero">
-    <div class="container">
+    <!-- Animated Particles -->
+    <div class="hero__particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <!-- Decorative Shapes -->
+    <div class="hero__shapes">
+      <div class="shape shape--1"></div>
+      <div class="shape shape--2"></div>
+      <div class="shape shape--3"></div>
+    </div>
+
+    <div class="container" id="main-content">
       <div class="row align-items-center">
         <div class="col-lg-7">
           <div class="hero__content">
+            <!-- Badge -->
+            <div class="hero__badge">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              領先業界的創新技術
+            </div>
+
+            <!-- Title -->
             <h1 class="hero__title">
               打造未來金融<br>
-              <span class="text-gradient" style="-webkit-text-fill-color: rgba(255,255,255,0.9);">智慧解決方案</span>
+              <span class="text-gradient">智慧解決方案</span>
             </h1>
+
+            <!-- Subtitle -->
             <p class="hero__subtitle">
               我們結合尖端科技與專業金融知識，為企業提供創新的數位轉型服務，
               協助您在競爭激烈的市場中保持領先地位。
             </p>
+
+            <!-- CTA Buttons -->
             <div class="hero__actions">
-              <a href="#services" class="btn-custom btn-custom--primary btn-custom--lg btn-custom--arrow cta-btn">
+              <a href="#services" class="btn-custom btn-custom--primary btn-custom--lg btn-custom--arrow">
                 <span class="btn-custom__text">探索服務</span>
-                <svg class="btn-custom__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="btn-custom__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </a>
-              <a href="#data" class="btn-custom btn-custom--outline btn-custom--lg" style="color: #fff; border-color: rgba(255,255,255,0.5);">
-                <span class="btn-custom__text">查看數據</span>
+              <a href="#about" class="btn-custom btn-custom--outline btn-custom--lg">
+                <span class="btn-custom__text">了解更多</span>
               </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero__stats d-none d-md-flex">
+              <div class="hero__stat">
+                <div class="hero__stat-value" data-count="150">0</div>
+                <div class="hero__stat-label">服務企業</div>
+              </div>
+              <div class="hero__stat">
+                <div class="hero__stat-value" data-count="50">0</div>
+                <div class="hero__stat-label">專業顧問</div>
+              </div>
+              <div class="hero__stat">
+                <div class="hero__stat-value" data-count="98">0</div>
+                <div class="hero__stat-label">客戶滿意度%</div>
+              </div>
             </div>
           </div>
         </div>
+
         <div class="col-lg-5 d-none d-lg-block">
-          <!-- Decorative element -->
-          <div class="text-center">
-            <svg viewBox="0 0 200 200" style="width: 100%; max-width: 400px; opacity: 0.1;">
-              <circle cx="100" cy="100" r="80" fill="none" stroke="white" stroke-width="1"/>
-              <circle cx="100" cy="100" r="60" fill="none" stroke="white" stroke-width="1"/>
-              <circle cx="100" cy="100" r="40" fill="none" stroke="white" stroke-width="1"/>
-              <circle cx="100" cy="100" r="20" fill="white"/>
-            </svg>
+          <div class="hero__visual">
+            <div class="hero__visual-card glass">
+              <svg viewBox="0 0 200 150" style="width: 100%; height: auto;">
+                <!-- Chart lines -->
+                <defs>
+                  <linearGradient id="chartGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00d4ff" />
+                    <stop offset="100%" style="stop-color:#7c3aed" />
+                  </linearGradient>
+                </defs>
+                <!-- Grid lines -->
+                <line x1="20" y1="20" x2="20" y2="130" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                <line x1="20" y1="130" x2="180" y2="130" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                <line x1="20" y1="75" x2="180" y2="75" stroke="rgba(255,255,255,0.05)" stroke-width="1"
+                  stroke-dasharray="5,5" />
+                <line x1="20" y1="45" x2="180" y2="45" stroke="rgba(255,255,255,0.05)" stroke-width="1"
+                  stroke-dasharray="5,5" />
+                <line x1="20" y1="105" x2="180" y2="105" stroke="rgba(255,255,255,0.05)" stroke-width="1"
+                  stroke-dasharray="5,5" />
+                <!-- Chart line -->
+                <polyline points="20,100 50,90 80,60 110,75 140,40 170,50" fill="none" stroke="url(#chartGradient)"
+                  stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Data points -->
+                <circle cx="20" cy="100" r="4" fill="#00d4ff" />
+                <circle cx="50" cy="90" r="4" fill="#00d4ff" />
+                <circle cx="80" cy="60" r="4" fill="#00d4ff" />
+                <circle cx="110" cy="75" r="4" fill="#7c3aed" />
+                <circle cx="140" cy="40" r="4" fill="#7c3aed" />
+                <circle cx="170" cy="50" r="4" fill="#7c3aed" />
+              </svg>
+              <div class="text-center mt-3">
+                <span style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">即時市場分析</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Stats Section -->
+  <!-- ============================================================ -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card fade-in-up">
+          <span class="stat-card__number" data-count="150">0</span>+
+          <span class="stat-card__label">服務企業</span>
+        </div>
+        <div class="stat-card fade-in-up delay-1">
+          <span class="stat-card__number" data-count="2.5">0</span>B
+          <span class="stat-card__label">管理資產</span>
+        </div>
+        <div class="stat-card fade-in-up delay-2">
+          <span class="stat-card__number" data-count="99.9">0</span>%
+          <span class="stat-card__label">系統穩定性</span>
+        </div>
+        <div class="stat-card fade-in-up delay-3">
+          <span class="stat-card__number" data-count="24">0</span>/7
+          <span class="stat-card__label">全天候支援</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- About Section -->
+  <!-- ============================================================ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="section__badge">關於我們</div>
+          <h2 class="section__title" style="text-align: left;">
+            打造金融科技的<br>
+            <span class="text-gradient">新時代</span>
+          </h2>
+          <p class="lead" style="text-align: left;">
+            智匯金融科技成立於 2018 年，致力於為金融機構及企業提供最前沿的科技解決方案。
+          </p>
+          <p style="color: var(--color-light-muted); text-align: left;">
+            我們的團隊由來自頂尖金融機構與科技公司的專業人才組成，結合深厚的產業經驗與創新思維，
+            為客戶量身打造符合未來需求的數位化解決方案。從區塊鏈技術到人工智慧應用，
+            我們始終站在技術革新的最前線。
+          </p>
+          <div class="mt-4">
+            <a href="#services" class="btn-custom btn-custom--glow">
+              <span class="btn-custom__text">探索我們的服務</span>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-4">
+            <div class="col-6">
+              <div class="feature-card fade-in-up">
+                <div class="feature-card__icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <h3 class="feature-card__title">安全可靠</h3>
+                <p class="feature-card__description">國際級資安認證</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="feature-card fade-in-up delay-1">
+                <div class="feature-card__icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <h3 class="feature-card__title">高效能</h3>
+                <p class="feature-card__description">毫秒級響應速度</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="feature-card fade-in-up delay-2">
+                <div class="feature-card__icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                  </svg>
+                </div>
+                <h3 class="feature-card__title">全球佈局</h3>
+                <p class="feature-card__description">跨國服務網絡</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="feature-card fade-in-up delay-3">
+                <div class="feature-card__icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <h3 class="feature-card__title">專業團隊</h3>
+                <p class="feature-card__description">50+ 資深顧問</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -113,10 +320,11 @@
   <!-- ============================================================ -->
   <!-- Services Section -->
   <!-- ============================================================ -->
-  <section id="services" class="section section--gray">
+  <section id="services" class="section section--dark">
     <div class="container">
       <!-- Section Header -->
       <header class="section__header">
+        <div class="section__badge">我們的專業</div>
         <h2 class="section__title">專業服務項目</h2>
         <p class="section__subtitle">
           我們提供全方位的金融科技解決方案，從策略規劃到技術實施，
@@ -128,10 +336,11 @@
       <div class="row g-4">
         <!-- Service Card 1 -->
         <div class="col-md-6 col-lg-4">
-          <article class="service-card">
+          <article class="service-card fade-in-up">
             <div class="service-card__icon">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
             <h3 class="service-card__title">數據分析平台</h3>
@@ -150,10 +359,11 @@
 
         <!-- Service Card 2 (Featured) -->
         <div class="col-md-6 col-lg-4">
-          <article class="service-card service-card--featured">
+          <article class="service-card service-card--featured fade-in-up delay-1">
             <div class="service-card__icon">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
             </div>
             <h3 class="service-card__title">資安防護服務</h3>
@@ -172,10 +382,11 @@
 
         <!-- Service Card 3 -->
         <div class="col-md-6 col-lg-4">
-          <article class="service-card">
+          <article class="service-card fade-in-up delay-2">
             <div class="service-card__icon">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
             <h3 class="service-card__title">數位支付整合</h3>
@@ -191,6 +402,133 @@
             </a>
           </article>
         </div>
+
+        <!-- Service Card 4 -->
+        <div class="col-md-6 col-lg-4">
+          <article class="service-card fade-in-up delay-3">
+            <div class="service-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+            <h3 class="service-card__title">區塊鏈應用</h3>
+            <p class="service-card__description">
+              運用分散式帳本技術，打造透明、安全的交易系統，
+              實現資產數位化與智能合約。
+            </p>
+            <a href="#" class="service-card__link">
+              了解更多
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </article>
+        </div>
+
+        <!-- Service Card 5 -->
+        <div class="col-md-6 col-lg-4">
+          <article class="service-card fade-in-up delay-4">
+            <div class="service-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="service-card__title">AI 智能客服</h3>
+            <p class="service-card__description">
+              導入自然語言處理技術，建立智能客服系統，
+              提供 24/7 全天候客戶服務體驗。
+            </p>
+            <a href="#" class="service-card__link">
+              了解更多
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </article>
+        </div>
+
+        <!-- Service Card 6 -->
+        <div class="col-md-6 col-lg-4">
+          <article class="service-card fade-in-up delay-5">
+            <div class="service-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+              </svg>
+            </div>
+            <h3 class="service-card__title">合規諮詢</h3>
+            <p class="service-card__description">
+              協助企業符合金融監管要求，提供 AML、KYC 等
+              合規系統建置與顧問服務。
+            </p>
+            <a href="#" class="service-card__link">
+              了解更多
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Features Section -->
+  <!-- ============================================================ -->
+  <section id="features" class="section">
+    <div class="container">
+      <header class="section__header">
+        <div class="section__badge">為何選擇我們</div>
+        <h2 class="section__title">核心優勢</h2>
+        <p class="section__subtitle">
+          我們以客戶為中心，提供業界最專業的金融科技解決方案
+        </p>
+      </header>
+
+      <div class="features-grid">
+        <div class="feature-card fade-in-up">
+          <div class="feature-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="feature-card__title">極速部署</h3>
+          <p class="feature-card__description">
+            採用敏捷開發方法論，最快 4 週即可完成系統上線，
+            大幅縮短您的數位轉型時程。
+          </p>
+        </div>
+
+        <div class="feature-card fade-in-up delay-1">
+          <div class="feature-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="feature-card__title">企業級安全</h3>
+          <p class="feature-card__description">
+            通過 ISO 27001 認證，採用銀行級加密技術，
+            確保您的數據安全無虞。
+          </p>
+        </div>
+
+        <div class="feature-card fade-in-up delay-2">
+          <div class="feature-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </div>
+          <h3 class="feature-card__title">無縫整合</h3>
+          <p class="feature-card__description">
+            強大的 API 整合能力，可與現有系統無縫對接，
+            降低導入成本與風險。
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -198,10 +536,11 @@
   <!-- ============================================================ -->
   <!-- Data Section -->
   <!-- ============================================================ -->
-  <section id="data" class="section">
+  <section id="data" class="section section--dark">
     <div class="container">
       <!-- Section Header -->
       <header class="section__header">
+        <div class="section__badge">即時追蹤</div>
         <h2 class="section__title">市場數據總覽</h2>
         <p class="section__subtitle">
           即時追蹤全球金融市場動態，為您的投資決策提供數據支持。
@@ -209,7 +548,7 @@
       </header>
 
       <!-- Data Table -->
-      <div class="data-table">
+      <div class="data-table fade-in-up">
         <div class="table-responsive">
           <table class="table">
             <thead>
@@ -224,42 +563,42 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>2330</strong></td>
+                <td><strong class="text-gradient">2330</strong></td>
                 <td>台積電</td>
-                <td>NT$ 598.00</td>
-                <td class="data-table__positive">+2.56%</td>
-                <td>28,453,211</td>
-                <td class="d-none d-md-table-cell">15.5 兆</td>
+                <td>NT$ 1,685.00</td>
+                <td class="data-table__negative">1.46%</td>
+                <td>35,621,458</td>
+                <td class="d-none d-md-table-cell">43.7 兆</td>
               </tr>
               <tr>
-                <td><strong>2317</strong></td>
+                <td><strong class="text-gradient">2317</strong></td>
                 <td>鴻海精密</td>
-                <td>NT$ 108.50</td>
-                <td class="data-table__positive">+1.87%</td>
-                <td>15,234,567</td>
-                <td class="d-none d-md-table-cell">1.5 兆</td>
+                <td>NT$ 198.50</td>
+                <td class="data-table__positive">2.32%</td>
+                <td>42,156,789</td>
+                <td class="d-none d-md-table-cell">2.75 兆</td>
               </tr>
               <tr>
-                <td><strong>2454</strong></td>
+                <td><strong class="text-gradient">2454</strong></td>
                 <td>聯發科</td>
-                <td>NT$ 1,025.00</td>
-                <td class="data-table__negative">-0.49%</td>
-                <td>5,678,901</td>
-                <td class="d-none d-md-table-cell">1.6 兆</td>
+                <td>NT$ 1,380.00</td>
+                <td class="data-table__positive">1.84%</td>
+                <td>8,234,567</td>
+                <td class="d-none d-md-table-cell">2.19 兆</td>
               </tr>
               <tr>
-                <td><strong>2412</strong></td>
-                <td>中華電信</td>
-                <td>NT$ 122.50</td>
-                <td class="data-table__positive">+0.82%</td>
-                <td>3,456,789</td>
-                <td class="d-none d-md-table-cell">9,489 億</td>
+                <td><strong class="text-gradient">2382</strong></td>
+                <td>廣達電腦</td>
+                <td>NT$ 338.00</td>
+                <td class="data-table__positive">3.05%</td>
+                <td>28,456,123</td>
+                <td class="d-none d-md-table-cell">1.31 兆</td>
               </tr>
               <tr>
-                <td><strong>2881</strong></td>
-                <td>富邦金控</td>
-                <td>NT$ 68.30</td>
-                <td class="data-table__negative">-1.23%</td>
+                <td><strong class="text-gradient">2303</strong></td>
+                <td>聯電</td>
+                <td>NT$ 52.80</td>
+                <td class="data-table__negative">1.23%</td>
                 <td>8,901,234</td>
                 <td class="d-none d-md-table-cell">8,765 億</td>
               </tr>
@@ -271,43 +610,43 @@
       <!-- Data Cards -->
       <div class="row g-4 mt-4">
         <div class="col-6 col-lg-3">
-          <div class="data-card">
+          <div class="data-card fade-in-up">
             <div class="data-card__header">
               <h4 class="data-card__title">加權指數</h4>
               <span class="data-card__badge">即時</span>
             </div>
-            <p class="data-card__value">18,652.35</p>
-            <p class="data-card__label">+156.28 (+0.85%)</p>
+            <p class="data-card__value">30,941.78</p>
+            <p class="data-card__label" style="color: #10b981;">+286.52 (+0.93%)</p>
           </div>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="data-card">
+          <div class="data-card fade-in-up delay-1">
             <div class="data-card__header">
               <h4 class="data-card__title">成交金額</h4>
               <span class="data-card__badge">今日</span>
             </div>
-            <p class="data-card__value">3,245 億</p>
-            <p class="data-card__label">較昨日 +12.3%</p>
+            <p class="data-card__value">5,823 億</p>
+            <p class="data-card__label">較昨日 +18.7%</p>
           </div>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="data-card">
+          <div class="data-card fade-in-up delay-2">
             <div class="data-card__header">
               <h4 class="data-card__title">外資買賣超</h4>
               <span class="data-card__badge">即時</span>
             </div>
-            <p class="data-card__value">+89.5 億</p>
-            <p class="data-card__label">連續買超 5 日</p>
+            <p class="data-card__value" style="color: #10b981;">+156.8 億</p>
+            <p class="data-card__label">連續買超 8 日</p>
           </div>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="data-card">
+          <div class="data-card fade-in-up delay-3">
             <div class="data-card__header">
-              <h4 class="data-card__title">融資餘額</h4>
-              <span class="data-card__badge">昨收</span>
+              <h4 class="data-card__title">台積電市值</h4>
+              <span class="data-card__badge">即時</span>
             </div>
-            <p class="data-card__value">1,823 億</p>
-            <p class="data-card__label">較上週 -2.1%</p>
+            <p class="data-card__value">43.7 兆</p>
+            <p class="data-card__label">全球第 8 大</p>
           </div>
         </div>
       </div>
@@ -315,24 +654,50 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- Contact Section (CTA) -->
+  <!-- Partners Section -->
   <!-- ============================================================ -->
-  <section id="contact" class="section" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);">
+  <section class="section">
     <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8 text-center">
-          <h2 class="section__title" style="color: #fff;">準備好開始數位轉型了嗎？</h2>
-          <p class="section__subtitle" style="color: rgba(255,255,255,0.7);">
-            立即聯繫我們的專業團隊，為您量身打造最適合的解決方案。
-          </p>
-          <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
-            <a href="mailto:contact@example.com" class="btn-custom btn-custom--primary btn-custom--lg">
-              <span class="btn-custom__text">預約諮詢</span>
-            </a>
-            <a href="tel:+886212345678" class="btn-custom btn-custom--outline btn-custom--lg" style="color: #fff; border-color: rgba(255,255,255,0.5);">
-              <span class="btn-custom__text">02-1234-5678</span>
-            </a>
-          </div>
+      <header class="section__header">
+        <div class="section__badge">信任夥伴</div>
+        <h2 class="section__title">合作企業</h2>
+        <p class="section__subtitle">
+          眾多知名企業選擇與我們攜手合作
+        </p>
+      </header>
+
+      <div class="partners-grid">
+        <div class="partner-logo partner-logo--text fade-in-up">TSMC</div>
+        <div class="partner-logo partner-logo--text fade-in-up delay-1">鴻海</div>
+        <div class="partner-logo partner-logo--text fade-in-up delay-2">富邦</div>
+        <div class="partner-logo partner-logo--text fade-in-up delay-3">中信</div>
+        <div class="partner-logo partner-logo--text fade-in-up delay-4">國泰</div>
+        <div class="partner-logo partner-logo--text fade-in-up delay-5">玉山</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CTA Section -->
+  <!-- ============================================================ -->
+  <section id="contact" class="cta-section">
+    <div class="container">
+      <div class="cta-section__content">
+        <h2 class="cta-section__title">準備好開始數位轉型了嗎？</h2>
+        <p class="cta-section__subtitle">
+          立即聯繫我們的專業團隊，為您量身打造最適合的解決方案。
+        </p>
+        <div class="cta-section__actions">
+          <a href="mailto:contact@fintech-demo.com" class="btn-custom btn-custom--primary btn-custom--lg">
+            <span class="btn-custom__text">預約諮詢</span>
+            <svg class="btn-custom__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="tel:+886212345678" class="btn-custom btn-custom--outline btn-custom--lg">
+            <span class="btn-custom__text">02-1234-5678</span>
+          </a>
         </div>
       </div>
     </div>
@@ -355,17 +720,19 @@
             <div class="site-footer__social mt-4">
               <a href="#" aria-label="Facebook">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
                 </svg>
               </a>
               <a href="#" aria-label="LinkedIn">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/>
+                  <path
+                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z" />
                 </svg>
               </a>
               <a href="#" aria-label="Twitter">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                  <path
+                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
                 </svg>
               </a>
             </div>
@@ -376,8 +743,8 @@
             <h5 class="site-footer__heading">快速連結</h5>
             <ul class="site-footer__links">
               <li><a href="#hero">首頁</a></li>
+              <li><a href="#about">關於我們</a></li>
               <li><a href="#services">服務項目</a></li>
-              <li><a href="#data">市場數據</a></li>
               <li><a href="#contact">聯絡我們</a></li>
             </ul>
           </div>
@@ -389,33 +756,23 @@
               <li><a href="#">數據分析</a></li>
               <li><a href="#">資安防護</a></li>
               <li><a href="#">支付整合</a></li>
-              <li><a href="#">顧問諮詢</a></li>
+              <li><a href="#">區塊鏈</a></li>
             </ul>
           </div>
 
-          <!-- Contact Info -->
+          <!-- Newsletter -->
           <div class="col-lg-4">
-            <h5 class="site-footer__heading">聯絡資訊</h5>
-            <ul class="site-footer__links">
-              <li>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" style="margin-right: 0.5rem; vertical-align: middle;">
-                  <path d="M8 0a8 8 0 100 16A8 8 0 008 0zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13z"/>
-                </svg>
-                台北市信義區信義路五段7號
-              </li>
-              <li>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" style="margin-right: 0.5rem; vertical-align: middle;">
-                  <path d="M0 4a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H2a2 2 0 01-2-2V4zm2-.5a.5.5 0 00-.5.5v.217l6.5 3.9 6.5-3.9V4a.5.5 0 00-.5-.5H2zm13 2.383l-6.5 3.9-6.5-3.9V12a.5.5 0 00.5.5h12a.5.5 0 00.5-.5V5.883z"/>
-                </svg>
-                contact@fintech-demo.com
-              </li>
-              <li>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" style="margin-right: 0.5rem; vertical-align: middle;">
-                  <path d="M3.654 1.328a.678.678 0 00-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 004.168 6.608 17.6 17.6 0 006.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 00-.063-1.015l-2.307-1.794a.678.678 0 00-.58-.122l-2.19.547a1.745 1.745 0 01-1.657-.459L5.482 8.062a1.745 1.745 0 01-.46-1.657l.548-2.19a.678.678 0 00-.122-.58L3.654 1.328z"/>
-                </svg>
-                (02) 1234-5678
-              </li>
-            </ul>
+            <div class="site-footer__newsletter">
+              <h5 class="site-footer__newsletter-title">訂閱電子報</h5>
+              <p class="site-footer__newsletter-text">獲取最新金融科技趨勢與產業洞察</p>
+              <form class="site-footer__newsletter-form">
+                <input type="email" class="site-footer__newsletter-input" placeholder="輸入您的 Email"
+                  aria-label="Email 地址">
+                <button type="submit" class="btn-custom btn-custom--primary">
+                  <span class="btn-custom__text">訂閱</span>
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -437,4 +794,5 @@
   <!-- JavaScript -->
   <script type="module" src="/src/main.js"></script>
 </body>
+
 </html>

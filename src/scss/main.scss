@@ -1,34 +1,24 @@
 // ============================================================
-// Main SCSS Entry Point
-// ============================================================
-// IMPORTANT: This file controls the import order for proper Bootstrap compilation
+// Main SCSS Entry Point - Premium Light Theme
 // ============================================================
 
 // ============================================================
 // 1. Utilities & Configuration
 // ============================================================
-// Custom variables MUST come first (before Bootstrap)
 @use "utils/variables" as *;
 
 // ============================================================
 // 2. Bootstrap Core
 // ============================================================
-// Maps and mixins (required for Bootstrap utilities)
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
 @import "bootstrap/scss/utilities";
-
-// Bootstrap Root (CSS custom properties)
 @import "bootstrap/scss/root";
-
-// Bootstrap Reset & Base
 @import "bootstrap/scss/reboot";
 @import "bootstrap/scss/type";
 @import "bootstrap/scss/images";
 @import "bootstrap/scss/containers";
 @import "bootstrap/scss/grid";
-
-// Bootstrap Components
 @import "bootstrap/scss/tables";
 @import "bootstrap/scss/forms";
 @import "bootstrap/scss/buttons";
@@ -42,8 +32,6 @@
 @import "bootstrap/scss/alert";
 @import "bootstrap/scss/close";
 @import "bootstrap/scss/modal";
-
-// Bootstrap Helpers & Utilities
 @import "bootstrap/scss/helpers";
 @import "bootstrap/scss/utilities/api";
 
@@ -54,7 +42,7 @@
 @import "base/typography";
 
 // ============================================================
-// 4. Custom Components (BEM)
+// 4. Custom Components
 // ============================================================
 @import "components/buttons";
 @import "components/cards";
@@ -67,128 +55,99 @@
 @import "layout/footer";
 
 // ============================================================
-// 6. Page-Specific Styles
+// 6. Section Styles
 // ============================================================
 
-// Hero Section
-.hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    background: linear-gradient(135deg, darken($primary, 15%) 0%, $primary 50%, lighten($primary, 10%) 100%);
-    overflow: hidden;
-
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></svg>') repeat;
-        background-size: 50px 50px;
-        animation: float 20s ease-in-out infinite;
-    }
-
-    @keyframes float {
-
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-
-        50% {
-            transform: translateY(-20px);
-        }
-    }
-
-    &__content {
-        position: relative;
-        z-index: 1;
-        color: #ffffff;
-    }
-
-    &__title {
-        font-size: clamp(2.5rem, 6vw, 4rem);
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        color: #ffffff;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-
-    &__subtitle {
-        font-size: clamp(1.125rem, 2vw, 1.5rem);
-        opacity: 0.9;
-        margin-bottom: 2rem;
-        max-width: 600px;
-    }
-
-    &__actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-    }
-}
-
-// Section styling
 .section {
-    padding: 5rem 0;
+    padding: 6rem 0;
+    position: relative;
 
-    &--gray {
-        background: $light;
+    &--light {
+        background: $light-100;
+    }
+
+    &--gradient {
+        background: linear-gradient(180deg, $white 0%, $light-100 100%);
     }
 
     &__header {
         text-align: center;
         max-width: 700px;
-        margin: 0 auto 3rem;
+        margin: 0 auto 4rem;
+    }
+
+    &__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: linear-gradient(135deg, rgba($primary, 0.1), rgba($secondary, 0.1));
+        border: 1px solid rgba($primary, 0.2);
+        border-radius: $border-radius-pill;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $primary;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
 
     &__title {
-        font-size: clamp(1.75rem, 4vw, 2.5rem);
-        font-weight: 700;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
         margin-bottom: 1rem;
         color: $dark;
+        letter-spacing: -0.02em;
     }
 
     &__subtitle {
         font-size: 1.125rem;
-        color: $secondary;
-        line-height: 1.7;
+        color: $dark-muted;
+        line-height: 1.8;
     }
 }
 
-// Data table styling
+// ============================================================
+// 7. Data Table
+// ============================================================
 .data-table {
-    background: #ffffff;
+    background: $white;
     border-radius: $border-radius-lg;
     overflow: hidden;
-    box-shadow: $box-shadow;
+    box-shadow: $box-shadow-lg;
+    border: 1px solid $light-200;
 
     .table {
         margin-bottom: 0;
+        color: $dark;
 
         thead {
-            background: $dark;
-            color: #ffffff;
+            background: $gradient-primary;
 
             th {
                 font-weight: 600;
-                padding: 1rem 1.25rem;
+                padding: 1.25rem 1.5rem;
                 border: none;
+                color: #ffffff;
+                font-size: 0.875rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
             }
         }
 
         tbody {
             td {
-                padding: 1rem 1.25rem;
+                padding: 1rem 1.5rem;
                 vertical-align: middle;
-                border-color: rgba(0, 0, 0, 0.05);
+                border-color: $light-200;
             }
 
-            tr:hover {
-                background: rgba($primary, 0.02);
+            tr {
+                transition: background 0.2s ease;
+
+                &:hover {
+                    background: rgba($primary, 0.03);
+                }
             }
 
             tr:last-child td {
@@ -200,10 +159,194 @@
     &__positive {
         color: $success;
         font-weight: 600;
+
+        &::before {
+            content: '▲ ';
+            font-size: 0.75em;
+        }
     }
 
     &__negative {
         color: $danger;
         font-weight: 600;
+
+        &::before {
+            content: '▼ ';
+            font-size: 0.75em;
+        }
+    }
+}
+
+// ============================================================
+// 8. Stats Section
+// ============================================================
+.stats-section {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, rgba($primary, 0.05) 0%, rgba($secondary, 0.05) 100%);
+    border-top: 1px solid $light-200;
+    border-bottom: 1px solid $light-200;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+
+    @media (max-width: 991.98px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 575.98px) {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+// ============================================================
+// 9. Features Grid
+// ============================================================
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+
+    @media (max-width: 991.98px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 575.98px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ============================================================
+// 10. Partners Section
+// ============================================================
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    align-items: center;
+
+    @media (max-width: 991.98px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 575.98px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+// ============================================================
+// 11. CTA Section
+// ============================================================
+.cta-section {
+    padding: 6rem 0;
+    background: $gradient-primary;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+            radial-gradient(ellipse at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    &__content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 1rem;
+    }
+
+    &__subtitle {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 2rem;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+}
+
+// ============================================================
+// 12. Animation Classes
+// ============================================================
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+
+    &.animate-in {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@for $i from 1 through 10 {
+    .delay-#{$i} {
+        transition-delay: #{$i * 0.1}s;
+    }
+}
+
+.scale-in {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+
+    &.animate-in {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+// ============================================================
+// 13. Utilities
+// ============================================================
+
+.glass {
+    background: $glass-bg;
+    backdrop-filter: blur($glass-blur);
+    -webkit-backdrop-filter: blur($glass-blur);
+    border: 1px solid $glass-border;
+}
+
+.glow-primary {
+    box-shadow: $box-shadow-glow;
+}
+
+.gradient-border {
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: $gradient-primary;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
     }
 }
